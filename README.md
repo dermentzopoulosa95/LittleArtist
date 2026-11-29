@@ -1,2 +1,2 @@
-# LittleArtist
-A free, kid-friendly iPad drawing app with 60 interactive drawing lessons, animated step-by-step tutorials, YouTube videos, Apple Pencil support and offline learning. Built for iPadOS 15+ and TrollStore installation.
+# Little Artist Studio for iOS 15+
+Create a GitHub repository, commit all files including .github/workflows/build.yml, and run Build Little Artist IPA under Actions. Download the artifact, unzip it, and install LittleArtist.ipa using TrollStore. No paid developer certificate required for this workflow. Build and iPad runtime have not been verified. YouTube requires internet and may open externally; embedded playback can fail in WKWebView.
