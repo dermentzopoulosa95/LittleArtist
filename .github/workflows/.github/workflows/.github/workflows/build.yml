@@ -1,0 +1,34 @@
+name: Build Little Artist IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile iOS app
+        run: |
+          mkdir -p Payload/LittleArtist.app
+          xcrun --sdk iphoneos clang \
+            -arch arm64 \
+            -miphoneos-version-min=15.0 \
+            -fobjc-arc \
+            -framework UIKit \
+            -framework WebKit \
+            main.m \
+            -o Payload/LittleArtist.app/LittleArtist
+
+          cp Info.plist index.html Icon*.png Payload/LittleArtist.app/
+          codesign --force --sign - Payload/LittleArtist.app
+          zip -qr LittleArtist.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: LittleArtist
+          path: LittleArtist.ipa
